@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tally: your podcast, edited inside Premiere Pro</title>
+<meta name="description" content="Tally edits a multicam video podcast inside Premiere Pro. It switches cameras by who is speaking, cuts the dead air, writes subtitles and cuts the reels. Download for Mac.">
+<meta property="og:title" content="Tally: your podcast, edited inside Premiere Pro">
+<meta property="og:description" content="Camera switching by who is speaking, dead air cut, subtitles and reels. You get a timeline you can still change.">
+<meta property="og:image" content="https://tomerzor.github.io/tally/assets/cam-wide.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=6">
+</head>
+<body>
+
+<main id="top">
+
+<!-- 1 · THE TAKE: the first screen is the product. Scrolling is the playhead of a real edit. -->
+<section class="take" data-act>
+  <div class="stage">
+    <header class="nav">
+      <a class="logo" href="#top" aria-label="Tally, back to top"><img src="assets/tally-logo.svg" width="118" height="33" alt="Tally"></a>
+      <a class="btn" href="#download">Download for Mac</a>
+    </header>
+    <div class="head">
+      <h1>You talk.<br>Tally cuts.</h1>
+      <div class="pitch">
+        <p class="status" id="edit-status">Your multicam podcast, edited inside Premiere Pro.</p>
+        <p class="hint" aria-hidden="true">Scroll to watch it edit ↓</p>
+      </div>
+    </div>
+    <div class="body">
+      <figure class="program" data-ui>
+        <img id="e-cam1" src="assets/cam-a.jpg" width="1280" height="720" alt="Close-up camera on the host, speaking into his microphone">
+        <img id="e-cam2" src="assets/cam-b.jpg" width="1280" height="720" alt="Close-up camera on the guest, speaking into her microphone">
+        <img id="e-cam3" class="on" src="assets/cam-wide.jpg" width="1600" height="900" alt="Wide camera: the host and the guest at a table, each at a microphone">
+        <figcaption><span class="dot"></span><span id="e-cam-name">Wide</span></figcaption>
+        <p class="said" id="e-said"></p>
+      </figure>
+      <div class="readout">
+        <div><b id="e-len">1:25</b><span>length</span></div>
+        <div><b id="e-cuts">0</b><span>cuts</span></div>
+        <div><b id="e-shots">0</b><span><i>camera </i>switches</span></div>
+      </div>
+    </div>
+    <canvas id="e-timeline" class="timeline" role="img" aria-label="The timeline: speech on two microphones, the pauses that are removed, and which camera is on screen at each moment"></canvas>
+    <p class="fine note">A real edit: Tally's own output on an 85-second test conversation.</p>
+  </div>
+</section>
+
+<!-- 2 · REELS -->
+<section class="reels" id="reels">
+  <div class="reels-copy">
+    <h2>The reels are already cut.</h2>
+    <p>Tally finds the best questions, reframes on the speaker and captions every word.</p>
+    <p class="fine">9:16, 4:5 and 1:1 · five caption styles · right-to-left languages</p>
+  </div>
+  <figure class="phone"><video src="assets/reel-he.mp4" poster="assets/reel-he-poster.jpg" width="540" height="960" muted loop playsinline controls preload="metadata" aria-label="A vertical reel in Hebrew cut by Tally, with captions that build word by word"></video></figure>
+  <figure class="phone"><video src="assets/reel.mp4" poster="assets/reel-poster.jpg" width="540" height="960" muted loop playsinline preload="metadata" aria-label="A vertical reel in English cut by Tally"></video></figure>
+</section>
+
+<!-- 3 · IN PREMIERE -->
+<section class="how" id="premiere">
+  <div class="how-copy">
+    <h2>One button in Premiere Pro.</h2>
+    <p>Select the clips, press Edit. You get a sequence on your original files, and every cut is still yours to change.</p>
+    <div class="panel" data-ui aria-label="The Tally panel inside Premiere Pro">
+      <div class="panel-head"><img src="assets/tally-mark.svg" width="16" height="16" alt=""><b>Tally</b></div>
+      <div class="panel-title">Episode 12</div>
+      <div class="panel-kpis"><div><b id="pk-len">1:15</b><span>final length</span></div><div><b id="pk-cuts">8</b><span>cuts</span></div><div><b id="pk-sw">13</b><span>camera switches</span></div></div>
+      <div class="panel-lanes" id="panel-lanes"></div>
+      <div class="panel-btn">Put the edit on the timeline</div>
+    </div>
+  </div>
+  <table class="versus">
+    <thead><tr><th scope="col"><span class="sr">What</span></th><th scope="col">By hand</th><th scope="col">With Tally</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Cameras</th><td class="hand">Cut by eye</td><td class="tally">Switched by who is speaking</td></tr>
+      <tr><th scope="row">Dead air</th><td class="hand">Trimmed pause by pause</td><td class="tally">Removed, and reversible</td></tr>
+      <tr><th scope="row">Subtitles</th><td class="hand">A separate pass</td><td class="tally">Written</td></tr>
+      <tr><th scope="row">Reels</th><td class="hand">A second edit</td><td class="tally">Picked, reframed, captioned</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 4 · DOWNLOAD -->
+<section class="download" id="download" data-act>
+  <div class="dl-lamp" aria-hidden="true">
+    <svg viewBox="-8 -12 122 124"><path class="lamp-body" d="M50 0a50 50 0 1 0 0 100c3.200 0 6.300-.300 9.300-.900L71.300 4.700A50 50 0 0 0 50 0z"/><path class="lamp-slice" d="M78.800 2.200 67.100 93.500a50 50 0 0 0 11.700-91.300z"/></svg>
+  </div>
+  <div class="dl-copy">
+    <h2>Put the red light on.</h2>
+    <a class="btn big light" href="https://github.com/TOMERZOR/tally/releases/download/v0.2.0/Tally-0.2.0.dmg">Download for Mac <span>7.7 MB</span></a>
+    <p class="fine">Version 0.2, early access · Apple silicon · Premiere Pro 25.6 or newer</p>
+    <ol class="steps">
+      <li>Open the disk image and drag Tally to Applications.</li>
+      <li>Open Tally. It sets itself up.</li>
+      <li>Restart Premiere Pro, then Window, UXP Plugins, Tally.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 5 · QUESTIONS -->
+<section class="faq" id="questions">
+  <h2>Questions.</h2>
+  <div class="faq-list">
+    <details><summary>What do I need?</summary><p>An Apple silicon Mac, Premiere Pro 25.6 or newer, and two free tools, ffmpeg and uv. If they are missing, Tally shows you the one line to run.</p></details>
+    <details><summary>How should I record?</summary><p>One video file per camera and one audio track per speaker. A single mixed audio track is not supported yet.</p></details>
+    <details><summary>Does my footage leave my computer?</summary><p>No. Everything runs on your Mac. The first edit downloads a speech model, about 1.6 GB, once.</p></details>
+    <details><summary>Does it work with Resolve or Final Cut?</summary><p>Yes. Tally also exports the same edit as a timeline file that DaVinci Resolve and Final Cut Pro open.</p></details>
+    <details id="faq-open"><summary>macOS will not open it. What now?</summary><p>This early build is signed, but Apple has not finished checking it yet. Open System Settings, Privacy &amp; Security, scroll down and choose Open Anyway. You only do this once.</p></details>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <img src="assets/tally-logo-on-dark.svg" width="118" height="33" alt="Tally">
+  <p>A tally light is the red lamp on a studio camera that says which one is live.</p>
+  <p class="credits">The studio pictures are generated, and the demo is a scripted test recording with synthetic voices. The edit, the reels and the numbers are Tally's real output.</p>
+</footer>
+
+<script src="demo-data.js?v=6"></script>
+<script src="main.js?v=6"></script>
+</body>
+</html>
