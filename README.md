@@ -2,9 +2,9 @@
 
 Tally edits a multicam video podcast inside Premiere Pro. It switches cameras by who is speaking, cuts the dead air, writes the subtitles and cuts captioned reels. You get a timeline on your original files, and every cut is still yours to change.
 
-**Site:** https://tomerzor.github.io/tally/
+**Site:** https://tallyedit.pages.dev
 
-**Download:** [Tally-0.2.0.dmg](https://github.com/TOMERZOR/tally/releases/download/v0.2.0/Tally-0.2.0.dmg) (Mac, Apple silicon)
+**Download:** [Tally-0.2.0.dmg](https://tallyedit.pages.dev/downloads/Tally-0.2.0.dmg) (Mac, Apple silicon)
 
 ## Install
 
