@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Everything this page loads comes from its own address: no trackers, no outside scripts or fonts. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Tally: your podcast, edited inside Premiere Pro</title>
 <meta name="description" content="Tally edits a multicam video podcast inside Premiere Pro. It switches cameras by who is speaking, cuts the dead air, writes subtitles and cuts the reels. Download for Mac.">
 <meta property="og:title" content="Tally: your podcast, edited inside Premiere Pro">
@@ -11,9 +14,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="preload" href="assets/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
 
@@ -123,7 +125,7 @@
   <p class="credits">The studio pictures are generated, and the demo is a scripted test recording with synthetic voices. The edit, the reels and the numbers are Tally's real output.</p>
 </footer>
 
-<script src="demo-data.js?v=7"></script>
-<script src="main.js?v=7"></script>
+<script src="demo-data.js?v=8"></script>
+<script src="main.js?v=8"></script>
 </body>
 </html>

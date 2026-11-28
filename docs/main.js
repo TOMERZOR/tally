@@ -104,12 +104,18 @@
     // the same cut, as it shows in the Premiere panel (figures from the same data)
     if ($("#pk-len")) { $("#pk-len").textContent = fmt(D.duration); $("#pk-cuts").textContent = D.cuts.length; $("#pk-sw").textContent = shots.length - 1; }
     const pl = $("#panel-lanes");
-    if (pl) pl.innerHTML = Object.entries(D.cams).map(([id, label]) => {
-      let t = 0, out = "";
-      for (const s of shots) { if (s[2] !== id) continue; if (s[0] > t) out += `<i style="flex-grow:${s[0] - t}"></i>`; out += `<i class="on${s[0] === 0 ? " live" : ""}" style="flex-grow:${s[1] - s[0]}"></i>`; t = s[1]; }
-      if (D.duration > t) out += `<i style="flex-grow:${D.duration - t}"></i>`;
-      return `<div class="pl"><span>${label}</span><div>${out}</div></div>`;
-    }).join("");
+    if (pl) for (const [id, label] of Object.entries(D.cams)) {
+      // built node by node, never from an HTML string, so the page runs under a strict content policy
+      const row = document.createElement("div"), name = document.createElement("span"), lane = document.createElement("div");
+      row.className = "pl";
+      name.textContent = label;
+      const piece = (grow, cls) => { const i = document.createElement("i"); if (cls) i.className = cls; i.style.flexGrow = grow; lane.append(i); };
+      let t = 0;
+      for (const s of shots) { if (s[2] !== id) continue; if (s[0] > t) piece(s[0] - t); piece(s[1] - s[0], s[0] === 0 ? "on live" : "on"); t = s[1]; }
+      if (D.duration > t) piece(D.duration - t);
+      row.append(name, lane);
+      pl.append(row);
+    }
   }
 
   /* ── the runtime ────────────────────────────────────────────────────── */
