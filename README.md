@@ -16,7 +16,7 @@ Tally edits a multicam video podcast inside Premiere Pro. It switches cameras by
 
 - An Apple silicon Mac
 - Premiere Pro 25.6 or newer
-- `ffmpeg` and `uv`, two free tools. If they are missing, Tally shows the one line to run.
+- Nothing else to install. The first time you open Tally it downloads its own engine, about 700 MB.
 - One video file per camera and one audio track per speaker
 
 The first edit downloads a speech model, about 1.6 GB, once. Your footage never leaves your computer.

@@ -126,7 +126,7 @@ h2 { font-size: var(--s-h2); font-weight: 700; line-height: 1; letter-spacing: -
 
 footer { background: var(--dark); color: var(--on-dark-muted); padding: 40px var(--m) 36px; display: grid; gap: 12px; font-size: var(--s-small); }
 footer img { height: 33px; width: auto; margin-bottom: 6px; }
-footer p { max-width: 60em; }
+footer p { max-width: 46em; }
 
 /* ── entrances for the sections that do not move ── */
 .rise { opacity: 0; transform: translateY(22px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); transition-delay: var(--d, 0ms); }
